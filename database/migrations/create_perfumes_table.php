@@ -8,33 +8,22 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('company_profiles', function (Blueprint $table) {
-            $table->string('name')->nullable();
-            $table->string('tagline')->nullable();
+        Schema::create('perfumes', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('brand')->nullable();
+            $table->string('category')->nullable();
             $table->text('description')->nullable();
-            $table->text('vision')->nullable();
-            $table->text('mission')->nullable();
-            $table->text('address')->nullable();
-            $table->string('email')->nullable();
-            $table->string('phone')->nullable();
-            $table->string('logo')->nullable();
+            $table->decimal('price', 12, 2)->default(0);
+            $table->string('volume')->nullable();
+            $table->string('gender')->nullable();
+            $table->string('image_url')->nullable();
+            $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::table('company_profiles', function (Blueprint $table) {
-            $table->dropColumn([
-                'name',
-                'tagline',
-                'description',
-                'vision',
-                'mission',
-                'address',
-                'email',
-                'phone',
-                'logo',
-            ]);
-        });
+        Schema::dropIfExists('perfumes');
     }
 };
