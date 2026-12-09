@@ -1,0 +1,43 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+body {
+    background-color: #f8f5f0;
+    color: #29231f;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Ukuran kartu parfum */
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 16px;
+}
+
+.card-title {
+    font-size: 20px;
+}
+
+.card-text {
+    font-size: 15px;
+}
