@@ -17,11 +17,13 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@parfumeatelier.id'],
-            [
-                'name' => 'Admin Parfume',
-                'password' => Hash::make('parfume123'),
-            ]
-        );
+    ['email' => 'admin@parfume.test'],
+    [
+        'name' => 'Admin Parfume',
+        'password' => Hash::make('password123'),
+    ]
+);
+
+        $this->call(PerfumeSeeder::class);
     }
 }

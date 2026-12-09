@@ -35,7 +35,12 @@
                             <td>{{ $index + 1 }}</td>
                             <td>
                                 @if ($article->image)
-                                    <img src="{{ asset('storage/' . $article->image) }}"
+                                    @php
+                                        $imgSrc = \Illuminate\Support\Str::startsWith($article->image, ['uploads/', 'images/'])
+                                            ? asset($article->image)
+                                            : asset('storage/' . $article->image);
+                                    @endphp
+                                    <img src="{{ $imgSrc }}"
                                          alt="{{ $article->title }}"
                                          style="width: 64px; height: 48px; object-fit: cover;"
                                          class="rounded">
@@ -46,7 +51,7 @@
                             <td class="fw-semibold">{{ $article->title }}</td>
                             <td class="text-muted small">{{ \Illuminate\Support\Str::limit(strip_tags($article->content), 80) }}</td>
                             <td class="text-end">
-                                <a href="{{ route('admin.articles.edit', $article) }}" class="btn btn-sm btn-outline-light">
+                                <a href="{{ route('admin.articles.edit', $article) }}" class="btn btn-sm btn-outline-secondary">
                                     Edit
                                 </a>
                                 <form action="{{ route('admin.articles.destroy', $article) }}"
