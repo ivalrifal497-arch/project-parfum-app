@@ -37,7 +37,16 @@
                             <td class="text-center">{{ $index + 1 }}</td>
                             <td class="text-center">
                                 @if($item->image_url)
-                                    <img src="{{ asset($item->image_url) }}" alt="{{ $item->name }}" width="75" height="55" style="object-fit: cover; border-radius: 4px; border: 1px solid #ddd;">
+                                    @php
+                                        $imgSrc = \Illuminate\Support\Str::startsWith($item->image_url, ['http://', 'https://'])
+                                            ? $item->image_url
+                                            : asset($item->image_url);
+                                    @endphp
+                                    <img src="{{ $imgSrc }}"
+                                         alt="{{ $item->name }}"
+                                         width="75"
+                                         height="55"
+                                         style="object-fit: cover; border-radius: 4px; border: 1px solid #ddd;">
                                 @else
                                     <span class="text-muted small">No Image</span>
                                 @endif
