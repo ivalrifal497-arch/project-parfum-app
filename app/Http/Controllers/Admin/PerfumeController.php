@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Perfume;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 
 class PerfumeController extends Controller
 {
@@ -35,8 +35,14 @@ class PerfumeController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('perfumes', 'public');
-            $validated['image_url'] = 'storage/' . $path;
+            $destinationPath = public_path('uploads/perfumes');
+            File::ensureDirectoryExists($destinationPath);
+
+            $file = $request->file('image');
+            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move($destinationPath, $filename);
+
+            $validated['image_url'] = 'uploads/perfumes/' . $filename;
         }
 
         unset($validated['image']);
@@ -64,13 +70,18 @@ class PerfumeController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            if ($produk->image_url && str_starts_with($produk->image_url, 'storage/')) {
-                $oldPath = str_replace('storage/', '', $produk->image_url);
-                Storage::disk('public')->delete($oldPath);
+            if ($produk->image_url && File::exists(public_path($produk->image_url))) {
+                File::delete(public_path($produk->image_url));
             }
 
-            $path = $request->file('image')->store('perfumes', 'public');
-            $validated['image_url'] = 'storage/' . $path;
+            $destinationPath = public_path('uploads/perfumes');
+            File::ensureDirectoryExists($destinationPath);
+
+            $file = $request->file('image');
+            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move($destinationPath, $filename);
+
+            $validated['image_url'] = 'uploads/perfumes/' . $filename;
         }
 
         unset($validated['image']);
@@ -81,9 +92,8 @@ class PerfumeController extends Controller
 
     public function destroy(Perfume $produk)
     {
-        if ($produk->image_url && str_starts_with($produk->image_url, 'storage/')) {
-            $oldPath = str_replace('storage/', '', $produk->image_url);
-            Storage::disk('public')->delete($oldPath);
+        if ($produk->image_url && File::exists(public_path($produk->image_url))) {
+            File::delete(public_path($produk->image_url));
         }
 
         $produk->delete();
